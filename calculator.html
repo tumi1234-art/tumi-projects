@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+  </head>
+  <body>
+    <table border="1">
+      <tr>
+        <td colspan="4">
+          <input type="text" id="InputBox" value="0" />
+        </td>
+      </tr>
+      <tr>
+        <td class="digitButton" onclick="digitBtnPressed(7)">7</td>
+        <td class="digitButton" onclick="digitBtnPressed(8)">8</td>
+        <td class="digitButton" onclick="digitBtnPressed(9)">9</td>
+        <td class="OperatorButton" onclick="OperatorBtnPressed('*')">X</td>
+      </tr>
+      <tr>
+        <td class="digitButton" onclick="digitBtnPressed(4)">4</td>
+        <td class="digitButton" onclick="digitBtnPressed(5)">5</td>
+        <td class="digitButton" onclick="digitBtnPressed(6)">6</td>
+        <td class="OperatorButton" onclick="OperatorBtnPressed('-')">-</td>
+      </tr>
+      <tr>
+        <td class="digitButton" onclick="digitBtnPressed(1)">1</td>
+        <td class="digitButton" onclick="digitBtnPressed(2)">2</td>
+        <td class="digitButton" onclick="digitBtnPressed(3)">3</td>
+        <td class="OperatorButton" onclick="OperatorBtnPressed('+')">+</td>
+      </tr>
+      <tr>
+        <td class="digitButton" colspan="2" onclick="digitBtnPressed(0)">0</td>
+        <td class="ACButton" onclick="BtnACPressed()">AC</td>
+        <td class="OperatorButton" onclick="OperatorBtnPressed('/')">/</td>
+      </tr>
+      <tr>
+        <td class="OperatorButton" colspan="4" onclick="equalsBtnPressed()">
+          =
+        </td>
+      </tr>
+    </table>
+    <script>
+      var newLine = true;
+      var value1;
+      var currentOperator;
+
+      function digitBtnPressed(button) {
+        if (newLine) {
+          document.getElementById("InputBox").value = button;
+          newLine = false;
+        } else {
+          var currentValue = document.getElementById("InputBox").value;
+          document.getElementById("InputBox").value = currentValue + button;
+        }
+      }
+      function BtnACPressed() {
+        document.getElementById("InputBox").value = 0;
+        newLine = true;
+      }
+      function OperatorBtnPressed(operator) {
+        currentOperator = operator;
+        value1 = parseFloat(document.getElementById("InputBox").value);
+        newLine = true;
+      }
+      function equalsBtnPressed() {
+        var value2 = parseFloat(document.getElementById("InputBox").value);
+        var finaltotal;
+
+        switch (currentOperator) {
+          case "+":
+            finaltotal = value1 + value2;
+            break;
+          case "-":
+            finaltotal = value1 - value2;
+            break;
+          case "/":
+            finaltotal = value1 / value2;
+            break;
+          case "*":
+            finaltotal = value1 * value2;
+            break;
+        }
+        document.getElementById("InputBox").value = finaltotal;
+        value1 = 0;
+        newLine = true;
+      }
+    </script>
+  </body>
+</html>

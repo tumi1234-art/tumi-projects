@@ -1,0 +1,43 @@
+table {
+  color: #fff;
+  text-align: center;
+  border-collapse: collapse;
+  font: normal 3em Arial, helvetica, sans-serif;
+}
+
+tr {
+  height: 16.02vh;
+  background-color: palevioletred;
+}
+
+td {
+  width: 25vw;
+  border: solid grey;
+}
+
+#InputBox {
+  background-color: palevioletred;
+  text-align: right;
+  width: 100%;
+  font-size: 2em;
+  color: #fff;
+  border: 4px;
+}
+
+.digitbutton {
+  background-color: grey;
+  color: #fff;
+  border: 2px solid grey;
+}
+
+.OperatorButton {
+  background-color: rgb(216, 112, 202);
+  color: #fff;
+  border: 2px solid grey;
+}
+
+.ACButton {
+  background-color: pink;
+  color: #fff;
+  border: 2px solid grey;
+}
